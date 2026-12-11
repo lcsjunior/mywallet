@@ -20,7 +20,7 @@ Reports are handled on a best-effort basis, with no response time guarantee.
 
 ## Automated Checks
 
-Every pull request to `main` runs CodeQL static analysis and a dependency review that
-fails on high or critical advisories. Dependabot opens pull requests for vulnerable and
+Every pull request to `main` runs CodeQL static analysis, a dependency review that fails on
+high or critical advisories, and a scan of the whole dependency tree that also runs weekly. Dependabot opens pull requests for vulnerable and
 outdated dependencies, and secret scanning with push protection guards the repository
 history.

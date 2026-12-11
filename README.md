@@ -157,14 +157,15 @@ Conventions live in
 
 ## CI/CD
 
-Pull requests to `main` must clear three gates before merging:
+Checks run on pull requests to `main`:
 
 | Workflow | Gate |
 |---|---|
 | `ci.yml` | `clean verify sonar:sonar` — a red SonarCloud quality gate blocks the merge |
 | `sast.yml` | CodeQL static analysis, `security-extended` query suite |
 | `sca.yml` | Dependency review — fails on high or critical advisories in added dependencies |
+| `sca.yml` | OSV-Scanner — fails on any known vulnerability in the whole dependency tree, test scope aside; also runs weekly |
 
-Dependabot opens version-update pull requests weekly for Maven, GitHub Actions and Docker,
-and security updates as advisories land. To report a vulnerability, see
+Dependabot opens at most two grouped version-update pull requests a month, one for Maven (majors
+excluded) and one for GitHub Actions, and security updates as advisories land. To report a vulnerability, see
 [`SECURITY.md`](SECURITY.md).
