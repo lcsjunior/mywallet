@@ -11,7 +11,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
-import static org.springframework.http.HttpStatus.UNPROCESSABLE_ENTITY;
+import static org.springframework.http.HttpStatus.UNPROCESSABLE_CONTENT;
 
 import com.example.wallet.entity.Wallet;
 import com.example.wallet.entity.WalletTransaction;
@@ -90,12 +90,11 @@ class TransactionServiceTest {
       var wallet = walletWith("10.00");
       when(walletRepository.findWallet(WALLET_ID)).thenReturn(wallet);
 
-      assertThatThrownBy(
-              () ->
-                  transactionService.withdraw(WALLET_ID, new BigDecimal("75.00"), IDEMPOTENCY_KEY))
+      assertThatThrownBy(() ->
+              transactionService.withdraw(WALLET_ID, new BigDecimal("75.00"), IDEMPOTENCY_KEY))
           .isInstanceOfSatisfying(
               ServiceException.class,
-              exception -> assertThat(exception.getHttpStatus()).isEqualTo(UNPROCESSABLE_ENTITY))
+              exception -> assertThat(exception.getHttpStatus()).isEqualTo(UNPROCESSABLE_CONTENT))
           .hasMessage(INSUFFICIENT_BALANCE);
 
       assertThat(wallet.getBalance()).isEqualByComparingTo("10.00");
@@ -132,10 +131,9 @@ class TransactionServiceTest {
     @Test
     @DisplayName("Deve rejeitar com 400 quando origem e destino são a mesma carteira")
     void shouldRejectWhenWalletsAreTheSame() {
-      assertThatThrownBy(
-              () ->
-                  transactionService.transfer(
-                      WALLET_ID, WALLET_ID, new BigDecimal("75.00"), IDEMPOTENCY_KEY))
+      assertThatThrownBy(() ->
+              transactionService.transfer(
+                  WALLET_ID, WALLET_ID, new BigDecimal("75.00"), IDEMPOTENCY_KEY))
           .isInstanceOfSatisfying(
               ServiceException.class,
               exception -> assertThat(exception.getHttpStatus()).isEqualTo(BAD_REQUEST))
@@ -152,13 +150,12 @@ class TransactionServiceTest {
       when(walletRepository.findWallet(WALLET_ID)).thenReturn(fromWallet);
       when(walletRepository.findWallet(PEER_WALLET_ID)).thenReturn(toWallet);
 
-      assertThatThrownBy(
-              () ->
-                  transactionService.transfer(
-                      WALLET_ID, PEER_WALLET_ID, new BigDecimal("75.00"), IDEMPOTENCY_KEY))
+      assertThatThrownBy(() ->
+              transactionService.transfer(
+                  WALLET_ID, PEER_WALLET_ID, new BigDecimal("75.00"), IDEMPOTENCY_KEY))
           .isInstanceOfSatisfying(
               ServiceException.class,
-              exception -> assertThat(exception.getHttpStatus()).isEqualTo(UNPROCESSABLE_ENTITY))
+              exception -> assertThat(exception.getHttpStatus()).isEqualTo(UNPROCESSABLE_CONTENT))
           .hasMessage(INSUFFICIENT_BALANCE);
 
       assertThat(fromWallet.getBalance()).isEqualByComparingTo("10.00");

@@ -25,7 +25,8 @@ class WithdrawalControllerIntegrationTest extends AppTests {
 
   private static String withdrawalJson(String amount) {
     return """
-        {"amount": "%s"}"""
+    {"amount": "%s"}\
+    """
         .formatted(amount);
   }
 

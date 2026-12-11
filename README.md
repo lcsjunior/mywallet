@@ -5,7 +5,7 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=lcsjunior_wallet-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=lcsjunior_wallet-service)
 
 [![Java](https://img.shields.io/badge/Java-25-orange)](https://openjdk.org/projects/jdk/25/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-brightgreen)](https://spring.io/projects/spring-boot)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-brightgreen)](https://spring.io/projects/spring-boot)
 
 A RESTful microservice that manages wallets: deposits, withdrawals, and transfers between
 users. Programming challenge, not a production payments system — in-memory database,
@@ -28,7 +28,7 @@ single node.
 | Layer | Technology |
 |---|---|
 | Language | Java 25 |
-| Framework | Spring Boot 3.5 (Web, Data JPA, Validation, Actuator) |
+| Framework | Spring Boot 4.2 (Web, Data JPA, Validation, Actuator) |
 | Database | H2, in-memory, PostgreSQL compatibility mode |
 | Idempotency store | Redis |
 | Mapping | MapStruct |
@@ -56,7 +56,7 @@ docker compose up --build
 `docker compose` brings up Redis alongside the app. Or locally:
 
 ```bash
-docker run -d -p 6379:6379 redis:7-alpine
+docker run -d -p 6379:6379 redis:8-alpine
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 

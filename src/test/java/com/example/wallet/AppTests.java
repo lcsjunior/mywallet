@@ -5,9 +5,9 @@ import java.math.BigDecimal;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -22,7 +22,7 @@ public abstract class AppTests {
 
   @ServiceConnection
   static final GenericContainer<?> redis =
-      new GenericContainer<>("redis:7-alpine").withExposedPorts(REDIS_PORT);
+      new GenericContainer<>("redis:8-alpine").withExposedPorts(REDIS_PORT);
 
   static {
     redis.start();

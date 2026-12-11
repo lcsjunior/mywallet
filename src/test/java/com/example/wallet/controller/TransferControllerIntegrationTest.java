@@ -26,7 +26,8 @@ class TransferControllerIntegrationTest extends AppTests {
 
   private static String transferJson(String fromWalletId, String toWalletId, String amount) {
     return """
-        {"fromWalletId": "%s", "toWalletId": "%s", "amount": "%s"}"""
+    {"fromWalletId": "%s", "toWalletId": "%s", "amount": "%s"}\
+    """
         .formatted(fromWalletId, toWalletId, amount);
   }
 

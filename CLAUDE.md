@@ -124,8 +124,8 @@ different statuses. Titles are `Business violation` for domain failures and
 `Validation error` for invalid payloads or missing headers.
 
 `GlobalExceptionHandler` extends `ResponseEntityExceptionHandler` and overrides
-`handleMethodArgumentNotValid` to attach the `errors` array via `FieldErrorMapper`. There
-is no `MessageSource` — English only, and bean-validation messages sit inline on the
+`handleMethodArgumentNotValid` to attach the `errors` array via `FieldErrorMapper`.
+`ProblemDetailInterceptor` fills `type` and `instance`, which Spring leaves empty. There is no `MessageSource` — English only, and bean-validation messages sit inline on the
 request records.
 
 ### Money on the wire
@@ -154,7 +154,7 @@ through.
 ## Tests
 
 `AppTests` is the shared base: `@SpringBootTest` + `MockMvc`, `test` profile, a
-`balanceOf(walletId)` helper, and a `redis:7-alpine` container wired by `@ServiceConnection`
+`balanceOf(walletId)` helper, and a `redis:8-alpine` container wired by `@ServiceConnection`
 and started once for the whole suite. Integration classes extend it and each runs
 `/mock/sql/clear-tables.sql` before every test, while the base flushes Redis before every
 test, so each one starts from a known database *and* a known key store — that reset is what

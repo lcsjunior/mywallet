@@ -3,7 +3,7 @@ package com.example.wallet.entity;
 import static com.example.wallet.constants.Messages.INSUFFICIENT_BALANCE;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.springframework.http.HttpStatus.UNPROCESSABLE_ENTITY;
+import static org.springframework.http.HttpStatus.UNPROCESSABLE_CONTENT;
 
 import com.example.wallet.exception.ServiceException;
 import java.math.BigDecimal;
@@ -63,7 +63,7 @@ class WalletTest {
     assertThatThrownBy(() -> wallet.debit(new BigDecimal("10.01")))
         .isInstanceOfSatisfying(
             ServiceException.class,
-            exception -> assertThat(exception.getHttpStatus()).isEqualTo(UNPROCESSABLE_ENTITY))
+            exception -> assertThat(exception.getHttpStatus()).isEqualTo(UNPROCESSABLE_CONTENT))
         .hasMessage(INSUFFICIENT_BALANCE);
 
     assertThat(wallet.getBalance()).isEqualTo(new BigDecimal("10.00"));

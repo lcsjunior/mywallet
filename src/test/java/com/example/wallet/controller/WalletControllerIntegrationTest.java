@@ -25,7 +25,8 @@ class WalletControllerIntegrationTest extends AppTests {
 
   private static String createWalletJson(String userId) {
     return """
-        {"userId": "%s"}"""
+    {"userId": "%s"}\
+    """
         .formatted(userId);
   }
 
