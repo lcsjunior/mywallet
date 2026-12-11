@@ -1,7 +1,5 @@
 {
-  "type": "about:blank",
   "title": "Business violation",
   "status": 404,
-  "detail": "Wallet not found",
-  "instance": "/v1/transfers"
+  "detail": "Wallet not found"
 }

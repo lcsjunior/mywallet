@@ -14,7 +14,7 @@ changing or removing any rule, and state what the code does today that motivates
 
 - Business errors throw `ServiceException`, never a subclass
 - Its text is a constant from `constants/Messages`, without trailing punctuation, deleted with its last reference
-- `ProblemDetail` carries `title`, `detail`, `status`, `instance`, plus `errors` for validation failures — never a machine-readable `code`
+- `ProblemDetail` carries `title`, `detail`, `status`, plus `errors` for validation failures — never a machine-readable `code`
 - `title` states the failure kind, not the specific error
 
 ## Monetary Values
