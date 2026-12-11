@@ -3,7 +3,7 @@ package com.example.wallet.entity;
 import static com.example.wallet.constants.Messages.INSUFFICIENT_BALANCE;
 import static java.math.BigDecimal.ZERO;
 import static java.math.RoundingMode.UNNECESSARY;
-import static org.springframework.http.HttpStatus.UNPROCESSABLE_ENTITY;
+import static org.springframework.http.HttpStatus.UNPROCESSABLE_CONTENT;
 
 import com.example.wallet.exception.ServiceException;
 import jakarta.persistence.Column;
@@ -67,7 +67,7 @@ public class Wallet {
 
   public void debit(BigDecimal amount) {
     if (this.balance.compareTo(amount) < 0) {
-      throw ServiceException.of(INSUFFICIENT_BALANCE, UNPROCESSABLE_ENTITY);
+      throw ServiceException.of(INSUFFICIENT_BALANCE, UNPROCESSABLE_CONTENT);
     }
     this.balance = this.balance.subtract(amount);
   }

@@ -25,7 +25,8 @@ public class DepositControllerIntegrationTest extends AppTests {
 
   public static String depositJson(String amount) {
     return """
-        {"amount": "%s"}"""
+    {"amount": "%s"}\
+    """
         .formatted(amount);
   }
 

@@ -1,7 +1,10 @@
 package com.example.wallet.config;
 
 import com.example.wallet.interceptor.IdempotencyInterceptor;
+import com.example.wallet.interceptor.ProblemDetailInterceptor;
+import java.util.List;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -16,8 +19,13 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
   private final IdempotencyInterceptor idempotencyInterceptor;
 
-  public WebMvcConfig(IdempotencyInterceptor idempotencyInterceptor) {
+  private final ProblemDetailInterceptor problemDetailInterceptor;
+
+  public WebMvcConfig(
+      IdempotencyInterceptor idempotencyInterceptor,
+      ProblemDetailInterceptor problemDetailInterceptor) {
     this.idempotencyInterceptor = idempotencyInterceptor;
+    this.problemDetailInterceptor = problemDetailInterceptor;
   }
 
   @Override
@@ -25,5 +33,10 @@ public class WebMvcConfig implements WebMvcConfigurer {
     registry
         .addInterceptor(idempotencyInterceptor)
         .addPathPatterns(DEPOSITS_PATH, WITHDRAWALS_PATH, TRANSFERS_PATH);
+  }
+
+  @Override
+  public void addErrorResponseInterceptors(List<ErrorResponse.Interceptor> interceptors) {
+    interceptors.add(problemDetailInterceptor);
   }
 }
