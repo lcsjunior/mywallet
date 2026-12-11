@@ -4,7 +4,7 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=lcsjunior_wallet-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=lcsjunior_wallet-service)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=lcsjunior_wallet-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=lcsjunior_wallet-service)
 
-[![Java](https://img.shields.io/badge/Java-21-orange)](https://openjdk.org/projects/jdk/21/)
+[![Java](https://img.shields.io/badge/Java-25-orange)](https://openjdk.org/projects/jdk/25/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-brightgreen)](https://spring.io/projects/spring-boot)
 
 A RESTful microservice that manages wallets: deposits, withdrawals, and transfers between
@@ -27,7 +27,7 @@ single node.
 
 | Layer | Technology |
 |---|---|
-| Language | Java 21 |
+| Language | Java 25 |
 | Framework | Spring Boot 3.5 (Web, Data JPA, Validation, Actuator) |
 | Database | H2, in-memory, PostgreSQL compatibility mode |
 | Idempotency store | Redis |
@@ -39,7 +39,7 @@ single node.
 
 ## Getting started
 
-Requires Java 21, and Docker for `docker compose` and for the test suite, which starts its own
+Requires Java 25, and Docker for `docker compose` and for the test suite, which starts its own
 Redis container.
 
 ```bash
