@@ -1,7 +1,5 @@
 {
-  "type": "about:blank",
   "title": "Validation error",
   "status": 400,
-  "detail": "Missing Idempotency-Key header",
-  "instance": "/v1/wallets"
+  "detail": "Missing Idempotency-Key header"
 }
