@@ -20,6 +20,8 @@ jobs:
           distribution: temurin
           java-version: "25"
           cache: maven
+      - name: Download Maven
+        run: ./mvnw --version
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
